@@ -2,8 +2,9 @@
 
 This repo holds the released copies of Captures, a Mac menu-bar app for screenshots and screen recordings, and its
 page: **https://kdenis90.github.io/captures-updates/** (what it does, how to install it, and what's new in each
-version). It holds no source code: only that page, the update feed (`appcast.xml`) each copy of Captures reads to
-update itself, and each version's disk image under [Releases](https://github.com/kdenis90/captures-updates/releases).
+version). It holds no source code of Captures: only that page, the update feed (`appcast.xml`) each copy of Captures
+reads to update itself, and each version's disk image under [Releases](https://github.com/kdenis90/captures-updates/releases),
+beside the source of the open-source programs it bundles that their licenses ask for (FFmpeg's, and pngquant's).
 
 **Download:** [Captures.dmg](https://github.com/kdenis90/captures-updates/releases/latest/download/Captures.dmg) (the
 newest version; macOS 14 or later).
