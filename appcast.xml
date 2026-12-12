@@ -1,9 +1,18 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <rss xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle" version="2.0">
     <channel>
         <title>Captures</title>
         <link>https://github.com/kdenis90/captures-updates/releases</link>
         <description>Updates to Captures.</description>
         <language>en</language>
+        <item>
+            <title>Captures 1.0.0</title>
+            <pubDate>Sat, 12 Dec 2026 14:49:10 +0000</pubDate>
+            <sparkle:version>202612120948</sparkle:version>
+            <sparkle:shortVersionString>1.0.0</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+            <description sparkle:descriptionFormat="plain-text">First release.</description>
+            <enclosure url="https://github.com/kdenis90/captures-updates/releases/download/v1.0.0/Captures.dmg" length="9445064" type="application/octet-stream" sparkle:edSignature="BNDPIbP04zKVqvMrjSfjGB1L6tIydJvsr+DwN3WPfMUyhP9CBiuQc7XZtYO8ZEm3kvQJsuKEYgw9I9STt4/+DA=="/>
+        </item>
     </channel>
 </rss>
