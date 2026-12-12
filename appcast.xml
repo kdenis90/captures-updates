@@ -11,12 +11,19 @@
             <sparkle:version>202612121429</sparkle:version>
             <sparkle:shortVersionString>1.0.2</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-            <description sparkle:format="plain-text">- The crosshair stays on screen for every capture, even many in a row.
-- Familiar editor shortcuts: E for the Eraser, O for the Ellipse, Z to zoom, D for a tool's starting color, and more (Help › Keyboard Shortcuts).
-- Reset tool and Reset all tools put a tool's color and size back to how they started.
-- Updates no longer offer Skip This Version, so you never miss a fix. Remind Me Later still waits.
-- Release notes show line by line in the update window.
-- About Captures: the credits are centered, and Help › Open-Source Licenses opens the licenses.</description>
+            <description sparkle:format="plain-text">This update brings the keyboard shortcuts you already know, and a quick way to reset your tools.
+
+New
+- Familiar shortcuts in the editor: E for the Eraser, O for the Ellipse, Z to zoom, and D to reset a tool's color. See them all in Help › Keyboard Shortcuts.
+- Reset tool and Reset all tools put a tool's color and size back to their defaults.
+
+Improved
+- Updates can't be skipped anymore, so you always get the latest fixes. Remind Me Later is still there when it isn't a good time.
+- Release notes are easier to read in the update window.
+- The About window is tidier, and Help › Open-Source Licenses now opens the license list.
+
+Fixed
+- Fixed an issue where the crosshair could disappear when taking several captures in a row.</description>
             <enclosure url="https://github.com/kdenis90/captures-updates/releases/download/v1.0.2/Captures.dmg" length="9496877" type="application/octet-stream" sparkle:edSignature="gOS1Rov7VtCFH+4sivUvQcMU/dtrqpc+08yfokFbo4V2TM0wXkWHXUPnbDhH1ay+/6eTa2E1Y34dVgQN+CsWAg=="/>
         </item>
         <item>
@@ -25,11 +32,15 @@
             <sparkle:version>202612121113</sparkle:version>
             <sparkle:shortVersionString>1.0.1</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-            <description sparkle:descriptionFormat="plain-text">- See yourself and hear your mic before you record: the camera bubble and the mic's level bars show as soon as the recording bar opens, and macOS asks for the camera and mic right then.
-- No license key: Captures opens for anyone who downloads it.
-- Every update reaches everyone at the same time.
-- Clearer quick-copy settings: "Save all quick captures for 24 hours" keeps them in Last 24 hours; "Keep quick copies in the library" keeps them for good.
-- A new disk image window, with the first-open steps on it.</description>
+            <description sparkle:format="plain-text">Preview your camera and microphone before you hit Record.
+
+New
+- The camera bubble and the microphone's level meter now appear as soon as the recording bar opens, so you can check how you look and sound before you start.
+- A new installer window that shows how to open Captures the first time.
+
+Improved
+- Captures no longer asks for a license key.
+- Clearer names for the quick capture settings: "Save all quick captures for 24 hours" and "Keep quick copies in the library".</description>
             <enclosure url="https://github.com/kdenis90/captures-updates/releases/download/v1.0.1/Captures.dmg" length="9439092" type="application/octet-stream" sparkle:edSignature="LJpH8YWQLYt/uMffH3dO3J4fYUZswjmF+OyOSyWEwUv0ybaMR/Do5IITLvZzCM45GgAqhMOZVmoWuT0Wd208Dw=="/>
         </item>
         <item>
@@ -38,7 +49,7 @@
             <sparkle:version>202612120948</sparkle:version>
             <sparkle:shortVersionString>1.0.0</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-            <description sparkle:descriptionFormat="plain-text">First release.</description>
+            <description sparkle:format="plain-text">The first release of Captures: screenshots, scrolling captures and screen recordings from your menu bar, with an editor to mark them up.</description>
             <enclosure url="https://github.com/kdenis90/captures-updates/releases/download/v1.0.0/Captures.dmg" length="9445064" type="application/octet-stream" sparkle:edSignature="BNDPIbP04zKVqvMrjSfjGB1L6tIydJvsr+DwN3WPfMUyhP9CBiuQc7XZtYO8ZEm3kvQJsuKEYgw9I9STt4/+DA=="/>
         </item>
     </channel>
