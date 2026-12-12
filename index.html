@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Captures for Mac</title>
+<meta name="description" content="A small Mac app for screenshots and screen recordings. It lives in the menu bar, marks up what you take, and records your screen with you in it.">
+<meta property="og:title" content="Captures for Mac">
+<meta property="og:description" content="Screenshots and screen recordings, right from the menu bar.">
+<meta property="og:image" content="https://kdenis90.github.io/captures-updates/icon.png">
+<meta property="og:type" content="website">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.png">
+<style>
+/* Captures' page (site/, put in kdenis90/captures-updates by every scripts/release.sh run, or --site alone, and served by
+   GitHub Pages): what it does, the download, the first open, and the release notes read from the feed beside it. */
+:root {
+  --paper: #FBFBFD; --ink: #1D1D1F; --muted: #6E6E73; --line: #E3E3E8; --well: #F2F2F5;
+  --sel: #007AFF; --sel-fill: rgba(0, 122, 255, .07); --coral: #FF7A45; --pink: #F0386B; --violet: #7B3FE4;
+  --mark: #E0245E; --badge-ink: #FFFFFF; --step-ring: #D2D2D8;
+  --display: ui-rounded, "SF Pro Rounded", system-ui, -apple-system, sans-serif;
+  --text: system-ui, -apple-system, "Helvetica Neue", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --paper: #161618; --ink: #F5F5F7; --muted: #A1A1A6; --line: #2E2E33; --well: #1F1F23;
+          --sel: #0A84FF; --sel-fill: rgba(10, 132, 255, .12); --mark: #FF4F86; --step-ring: #3A3A40; }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 17px/1.55 var(--text); }
+a { color: var(--sel); }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--sel); outline-offset: 3px; border-radius: 6px; }
+.wrap { max-width: 1040px; margin: 0 auto; padding: 0 28px; }
+.prose { max-width: 36em; }
+
+/* the top: the app's name and the download, always one click away */
+header.top { display: flex; align-items: center; justify-content: space-between; padding: 22px 0; }
+.brand { display: flex; align-items: center; gap: 10px; font: 600 19px/1 var(--display); color: var(--ink); text-decoration: none; }
+.brand img { width: 34px; height: 34px; }
+.get { display: inline-flex; align-items: center; gap: 8px; background: var(--sel); color: #fff; text-decoration: none;
+       font: 600 16px/1 var(--text); padding: 12px 18px; border-radius: 10px; }
+.get:hover { filter: brightness(1.08); }
+.get svg { width: 16px; height: 16px; }
+.get.small { font-size: 14px; padding: 9px 14px; border-radius: 8px; }
+
+/* the hero: the headline is being captured, the way ⌃⇧S picks an area */
+.hero { padding: 72px 0 40px; }
+.shot { position: relative; display: inline-block; padding: 18px 26px 22px; margin: 0 0 0 -26px; }
+.hero h1 { margin: 0; font: 700 clamp(40px, 7vw, 76px)/1.02 var(--display); letter-spacing: -.02em; max-width: 12em; }
+.marquee { position: absolute; inset: 0; border: 1.5px solid var(--sel); background: var(--sel-fill); pointer-events: none;
+           transform-origin: 0 0; }
+.marquee i { position: absolute; width: 9px; height: 9px; background: #fff; border: 1.5px solid var(--sel); border-radius: 50%; }
+.marquee i:nth-child(1) { left: -5px; top: -5px; } .marquee i:nth-child(2) { left: calc(50% - 5px); top: -5px; }
+.marquee i:nth-child(3) { right: -5px; top: -5px; } .marquee i:nth-child(4) { right: -5px; top: calc(50% - 5px); }
+.marquee i:nth-child(5) { right: -5px; bottom: -5px; } .marquee i:nth-child(6) { left: calc(50% - 5px); bottom: -5px; }
+.marquee i:nth-child(7) { left: -5px; bottom: -5px; } .marquee i:nth-child(8) { left: -5px; top: calc(50% - 5px); }
+.size { position: absolute; right: 0; bottom: -38px; background: rgba(28, 28, 30, .86); color: #fff; font: 500 13px/1 var(--text);
+        font-variant-numeric: tabular-nums; padding: 6px 9px; border-radius: 7px; white-space: nowrap; }
+.cross { position: absolute; right: -14px; bottom: -14px; width: 28px; height: 28px; color: var(--ink); }
+@media (prefers-reduced-motion: no-preference) {
+  .marquee { animation: drag 900ms cubic-bezier(.3, .7, .2, 1) 250ms both; }
+  .marquee i, .size { animation: appear 200ms ease-out 1150ms both; }
+  .cross { animation: follow 900ms cubic-bezier(.3, .7, .2, 1) 250ms both; }
+}
+@keyframes drag { from { transform: scale(.02, .04); } to { transform: none; } }
+@keyframes appear { from { opacity: 0; } }
+@keyframes follow { from { right: calc(100% - 14px); bottom: calc(100% - 14px); } }
+.lede { margin: 56px 0 28px; font-size: 21px; line-height: 1.5; color: var(--muted); max-width: 30em; }
+.lede strong { color: var(--ink); font-weight: 600; }
+.cta { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 20px; }
+.cta .meta { color: var(--muted); font-size: 15px; }
+
+/* the four shortcuts, as keys on a Mac keyboard */
+.keys { margin: 88px 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 32px 28px;
+        padding-top: 40px; border-top: 1px solid var(--line); }
+.keys h2 { grid-column: 1 / -1; margin: 0; font: 600 15px/1.3 var(--text); color: var(--muted); }
+.combo { display: flex; gap: 5px; margin-bottom: 12px; }
+kbd { display: inline-grid; place-items: center; min-width: 38px; height: 38px; padding: 0 9px; font: 500 17px/1 var(--text);
+      color: var(--ink); background: var(--paper); border: 1px solid var(--line); border-bottom-width: 3px; border-radius: 8px; }
+.keys h3 { margin: 0 0 4px; font: 600 18px/1.3 var(--display); }
+.keys p { margin: 0; color: var(--muted); font-size: 15.5px; line-height: 1.5; }
+
+/* what it does: words on one side, a small drawing of it on the other */
+.feature { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 56px; align-items: center; padding: 96px 0 0; }
+.feature h2 { margin: 0 0 14px; font: 700 clamp(28px, 3.6vw, 38px)/1.12 var(--display); letter-spacing: -.01em; }
+.feature p { margin: 0 0 12px; }
+.feature svg { width: 100%; height: auto; display: block; }
+.feature:nth-of-type(even) .art { order: -1; }
+.art { background: var(--well); border-radius: 22px; padding: 28px; }
+
+/* the first open: a real sequence, so numbered */
+.install { padding: 112px 0 0; }
+.install h2, .notes h2 { margin: 0 0 8px; font: 700 clamp(28px, 3.6vw, 38px)/1.12 var(--display); }
+.install > p { margin: 0 0 32px; color: var(--muted); }
+.install ol { list-style: none; margin: 0; padding: 0; counter-reset: s; max-width: 40em; }
+.install li { counter-increment: s; position: relative; padding: 0 0 26px 56px; }
+.install li::before { content: counter(s); position: absolute; left: 0; top: -3px; width: 34px; height: 34px; display: grid;
+                      place-items: center; border-radius: 50%; border: 1.5px solid var(--step-ring); font: 600 16px/1 var(--display); }
+.install li.once::before { background: var(--pink); border-color: var(--pink); color: var(--badge-ink); }
+.install li strong { font-weight: 600; }
+.install li small { display: block; margin-top: 4px; color: var(--muted); font-size: 15px; line-height: 1.5; }
+.path { font-weight: 600; white-space: nowrap; }
+
+/* the release notes, from the feed every copy of Captures reads */
+.notes { padding: 104px 0 0; }
+.notes > p { margin: 0 0 28px; color: var(--muted); }
+.release { display: grid; grid-template-columns: 9em minmax(0, 1fr); gap: 4px 28px; padding: 22px 0; border-top: 1px solid var(--line); max-width: 52em; }
+.release h3 { margin: 0; font: 700 22px/1.2 var(--display); }
+.release time { display: block; color: var(--muted); font-size: 14.5px; margin-top: 4px; }
+.release .tag { display: inline-block; margin-top: 8px; font-size: 13px; font-weight: 600; color: var(--violet); }
+.release p { margin: 0 0 8px; }
+.release ul { margin: 0 0 8px; padding-left: 1.2em; }
+.release li { margin: 0 0 4px; }
+.release-body > :last-child { margin-bottom: 0; }
+
+footer { margin: 120px 0 0; padding: 32px 0 48px; border-top: 1px solid var(--line); color: var(--muted); font-size: 15px; }
+footer p { margin: 0 0 6px; }
+
+@media (max-width: 760px) {
+  .wrap { padding: 0 20px; }
+  .hero { padding-top: 40px; }
+  .shot { margin-left: -14px; padding: 12px 14px 16px; }
+  .lede { margin-top: 52px; font-size: 19px; }
+  .feature { grid-template-columns: 1fr; gap: 28px; padding-top: 72px; }
+  .feature:nth-of-type(even) .art { order: 0; }
+  .release { grid-template-columns: 1fr; }
+  header.top .get span { display: none; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="#"><img src="icon.svg" alt="">Captures</a>
+    <a class="get small" aria-label="Download Captures" href="https://github.com/kdenis90/captures-updates/releases/latest/download/Captures.dmg">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5v9m0 0L4.5 7M8 10.5 11.5 7M2.5 13.5h11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>Download</span></a>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="shot">
+        <h1>Screenshots and screen recordings, right from the menu bar.</h1>
+        <div class="marquee" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+          <span class="size" id="size">1203 × 677</span></div>
+        <svg class="cross" viewBox="0 0 28 28" aria-hidden="true"><path d="M14 2v24M2 14h24" stroke="currentColor" stroke-width="1.5"/><circle cx="14" cy="14" r="4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+      </div>
+      <p class="lede"><strong>Captures</strong> is a small Mac app. It takes the picture, helps you mark it up, and records
+        your screen with you in it, all from one icon by the clock.</p>
+      <div class="cta">
+        <a class="get" href="https://github.com/kdenis90/captures-updates/releases/latest/download/Captures.dmg">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5v9m0 0L4.5 7M8 10.5 11.5 7M2.5 13.5h11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Download for Mac</a>
+        <span class="meta" id="meta">For macOS 14 Sonoma or later.</span>
+      </div>
+    </section>
+
+    <section class="keys" aria-labelledby="keys-h">
+      <h2 id="keys-h">Four shortcuts do almost everything</h2>
+      <div>
+        <div class="combo" aria-label="Control Shift C"><kbd>⌃</kbd><kbd>⇧</kbd><kbd>C</kbd></div>
+        <h3>Copy a quick screenshot</h3>
+        <p>Hover a window or drag an area, and it’s on your clipboard. Nothing else to click.</p>
+      </div>
+      <div>
+        <div class="combo" aria-label="Control Shift S"><kbd>⌃</kbd><kbd>⇧</kbd><kbd>S</kbd></div>
+        <h3>Take a screenshot</h3>
+        <p>A window, part of one, any area, the whole screen or a long scrolling page. It opens in the editor.</p>
+      </div>
+      <div>
+        <div class="combo" aria-label="Control Shift V"><kbd>⌃</kbd><kbd>⇧</kbd><kbd>V</kbd></div>
+        <h3>Record your screen</h3>
+        <p>With your Mac’s sound, your microphone, and your camera if you want to be in it.</p>
+      </div>
+      <div>
+        <div class="combo" aria-label="Control Shift R"><kbd>⌃</kbd><kbd>⇧</kbd><kbd>R</kbd></div>
+        <h3>Take the same area again</h3>
+        <p>The exact spot you captured last time, in one press. Handy for before and after.</p>
+      </div>
+    </section>
+
+    <section class="feature">
+      <div>
+        <h2>Pick exactly what you want</h2>
+        <p>Hover to highlight a window, or just its sidebar or a menu that’s open. Drag any area, or press F for the
+          whole screen.</p>
+        <p>Scrolling takes a whole web page in one tall picture. Freeze holds the screen still while you pick, and
+          Delay counts down so you can open a menu first.</p>
+      </div>
+      <div class="art" aria-hidden="true">
+        <svg viewBox="0 0 400 260">
+          <rect x="20" y="20" width="360" height="220" rx="14" fill="var(--paper)" stroke="var(--line)" stroke-width="2"/>
+          <circle cx="42" cy="40" r="5" fill="#FF5F57"/><circle cx="58" cy="40" r="5" fill="#FEBC2E"/><circle cx="74" cy="40" r="5" fill="#28C840"/>
+          <rect x="30" y="58" width="104" height="172" rx="8" fill="var(--sel-fill)" stroke="var(--sel)" stroke-width="2"/>
+          <g fill="var(--line)"><rect x="44" y="76" width="70" height="9" rx="4.5"/><rect x="44" y="96" width="56" height="9" rx="4.5"/>
+            <rect x="44" y="116" width="64" height="9" rx="4.5"/><rect x="44" y="136" width="48" height="9" rx="4.5"/></g>
+          <g fill="var(--line)"><rect x="156" y="70" width="190" height="14" rx="7"/><rect x="156" y="98" width="206" height="9" rx="4.5"/>
+            <rect x="156" y="116" width="180" height="9" rx="4.5"/><rect x="156" y="134" width="196" height="9" rx="4.5"/>
+            <rect x="156" y="162" width="96" height="52" rx="8"/><rect x="262" y="162" width="96" height="52" rx="8"/></g>
+          <path d="M96 150 L96 186 L104 178 L110 192 L116 189 L110 176 L121 175 Z" fill="var(--ink)" stroke="var(--paper)" stroke-width="2" stroke-linejoin="round"/>
+        </svg>
+      </div>
+    </section>
+
+    <section class="feature">
+      <div>
+        <h2>Mark it up, then send it</h2>
+        <p>Arrows, boxes, text, numbered steps, callouts, a spotlight and a magnifier. Blur or redact anything
+          private before it leaves your Mac.</p>
+        <p>Give it a background, rounded corners and a window bar for something polished, or copy the text right out
+          of the picture. Drag it into any app, or share it with AirDrop, Messages or Mail.</p>
+      </div>
+      <div class="art" aria-hidden="true">
+        <svg viewBox="0 0 400 260">
+          <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF7A45"/><stop offset=".55" stop-color="#F0386B"/><stop offset="1" stop-color="#7B3FE4"/></linearGradient></defs>
+          <rect x="20" y="20" width="360" height="220" rx="14" fill="var(--paper)" stroke="var(--line)" stroke-width="2"/>
+          <g fill="var(--line)"><rect x="44" y="48" width="150" height="14" rx="7"/><rect x="44" y="76" width="220" height="9" rx="4.5"/>
+            <rect x="44" y="94" width="190" height="9" rx="4.5"/></g>
+          <g fill="#8E8E93" opacity=".55"><rect x="44" y="124" width="22" height="16"/><rect x="68" y="124" width="22" height="16" opacity=".6"/>
+            <rect x="92" y="124" width="22" height="16"/><rect x="116" y="124" width="22" height="16" opacity=".7"/><rect x="140" y="124" width="22" height="16" opacity=".5"/></g>
+          <rect x="228" y="140" width="128" height="76" rx="8" fill="none" stroke="var(--mark)" stroke-width="4"/>
+          <path d="M148 206 C 176 200, 196 190, 214 176" fill="none" stroke="url(#g)" stroke-width="6" stroke-linecap="round"/>
+          <path d="M222 168 L204 172 L214 186 Z" fill="#E8466A"/>
+          <circle cx="318" cy="70" r="17" fill="url(#g)"/><text x="318" y="76.5" text-anchor="middle" font-family="ui-rounded, system-ui" font-weight="700" font-size="18" fill="#fff">1</text>
+          <circle cx="210" cy="132" r="17" fill="url(#g)"/><text x="210" y="138.5" text-anchor="middle" font-family="ui-rounded, system-ui" font-weight="700" font-size="18" fill="#fff">2</text>
+        </svg>
+      </div>
+    </section>
+
+    <section class="feature">
+      <div>
+        <h2>Record with you in it</h2>
+        <p>Put your camera in a bubble over the screen, or side by side like a call, with your mic and your Mac’s sound.
+          Show your clicks and shortcuts, and pause without leaving a gap.</p>
+        <p>Afterwards, trim and split it, change the camera’s layout scene by scene, and export an MP4 or a GIF.</p>
+      </div>
+      <div class="art" aria-hidden="true">
+        <svg viewBox="0 0 400 260">
+          <rect x="20" y="20" width="360" height="220" rx="14" fill="var(--paper)" stroke="var(--line)" stroke-width="2"/>
+          <g fill="var(--line)"><rect x="44" y="48" width="170" height="14" rx="7"/><rect x="44" y="76" width="240" height="9" rx="4.5"/>
+            <rect x="44" y="94" width="210" height="9" rx="4.5"/><rect x="44" y="122" width="150" height="70" rx="8"/></g>
+          <circle cx="222" cy="150" r="14" fill="none" stroke="var(--sel)" stroke-width="3" opacity=".8"/>
+          <circle cx="314" cy="174" r="44" fill="#E9DDFB" stroke="#fff" stroke-width="4"/>
+          <circle cx="314" cy="162" r="15" fill="#7B3FE4" opacity=".75"/><path d="M286 207 a28 24 0 0 1 56 0" fill="#7B3FE4" opacity=".75"/>
+          <rect x="132" y="210" width="112" height="22" rx="11" fill="#1C1C1E"/><circle cx="148" cy="221" r="5" fill="#FF453A"/>
+          <text x="160" y="226" font-family="system-ui" font-size="12.5" font-weight="600" fill="#fff">0:42</text>
+          <rect x="204" y="215" width="3.5" height="12" rx="1.5" fill="#fff"/><rect x="211" y="215" width="3.5" height="12" rx="1.5" fill="#fff"/>
+        </svg>
+      </div>
+    </section>
+
+    <section class="feature">
+      <div>
+        <h2>Yours, on your Mac</h2>
+        <p>Everything you capture is kept in a library in your Documents folder, with every version you save. Nothing
+          is uploaded anywhere.</p>
+        <p>Captures keeps itself up to date: it checks for a new version once a day and installs it when you quit.</p>
+      </div>
+      <div class="art" aria-hidden="true">
+        <svg viewBox="0 0 400 260">
+          <rect x="20" y="20" width="360" height="220" rx="14" fill="var(--paper)" stroke="var(--line)" stroke-width="2"/>
+          <g fill="var(--line)"><rect x="40" y="44" width="96" height="9" rx="4.5"/></g>
+          <g><rect x="40" y="70" width="98" height="70" rx="8" fill="var(--line)"/><rect x="151" y="70" width="98" height="70" rx="8" fill="var(--line)"/>
+            <rect x="262" y="70" width="98" height="70" rx="8" fill="var(--sel-fill)" stroke="var(--sel)" stroke-width="2"/>
+            <rect x="40" y="154" width="98" height="70" rx="8" fill="var(--line)"/><rect x="151" y="154" width="98" height="70" rx="8" fill="var(--line)"/>
+            <rect x="262" y="154" width="98" height="70" rx="8" fill="var(--line)"/></g>
+          <path d="M84 98 l14 9 -14 9 Z" fill="var(--paper)"/>
+          <path d="M296 190 l14 9 -14 9 Z" fill="var(--paper)"/>
+        </svg>
+      </div>
+    </section>
+
+    <section class="install" id="install" aria-labelledby="install-h">
+      <h2 id="install-h">Installing it</h2>
+      <p>About a minute, once. After that it updates itself.</p>
+      <ol>
+        <li><strong>Download Captures.dmg</strong>, open it, and drag Captures into Applications.</li>
+        <li><strong>Open Captures from Applications.</strong> macOS says it couldn’t verify Captures: click
+          <strong>Done</strong>.</li>
+        <li class="once"><strong><span class="path">System Settings › Privacy &amp; Security</span> › Open Anyway</strong>, once.
+          <small>Scroll down to Security, click Open Anyway next to Captures, and confirm with your password. macOS asks
+            this because Captures isn’t from the App Store. You only do it the first time.</small></li>
+        <li><strong>Allow Screen Recording</strong> when macOS asks, so Captures can see your screen. The welcome
+          window walks you through the rest.</li>
+      </ol>
+    </section>
+
+    <section class="notes" id="notes" aria-labelledby="notes-h">
+      <h2 id="notes-h">What’s new</h2>
+      <p>Every update, newest first. Captures installs these by itself.</p>
+      <div id="releases">
+        <p><a href="https://github.com/kdenis90/captures-updates/releases">See every release on GitHub</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Captures is made by Denis for friends. Found a bug or want something added? Tell Denis.</p>
+    <p>Needs macOS 14 Sonoma or later, on Apple silicon or Intel.</p>
+  </footer>
+</div>
+
+<script>
+// The selection's size label shows the headline's real size in pixels, as the app's does while you drag.
+(function () {
+  var shot = document.querySelector('.shot'), label = document.getElementById('size');
+  function measure() {
+    var r = shot.getBoundingClientRect(), s = window.devicePixelRatio || 1;
+    label.textContent = Math.round(r.width * s) + ' × ' + Math.round(r.height * s);
+  }
+  measure();
+  window.addEventListener('resize', measure);
+})();
+
+// The release notes, from the update feed beside this page (the same file every copy of Captures reads): stable
+// releases only, newest first. Plain text, with lines starting "- " or "• " shown as a list. Built with textContent.
+(function () {
+  var SPARKLE = 'http://www.andymatuschak.org/xml-namespaces/sparkle';
+  var box = document.getElementById('releases'), meta = document.getElementById('meta');
+  var sources = ['appcast.xml', 'https://raw.githubusercontent.com/kdenis90/captures-updates/main/appcast.xml'];
+  function el(tag, text, cls) { var e = document.createElement(tag); if (text) e.textContent = text; if (cls) e.className = cls; return e; }
+  function sparkle(item, name) { var n = item.getElementsByTagNameNS(SPARKLE, name)[0]; return n ? n.textContent.trim() : ''; }
+  function body(text) {
+    var out = el('div', '', 'release-body'), list = null;
+    text.split(/\r?\n/).forEach(function (line) {
+      var t = line.trim(), bullet = /^[-•*]\s+/.test(t);
+      if (!t) { list = null; return; }
+      if (bullet) { if (!list) { list = el('ul'); out.appendChild(list); } list.appendChild(el('li', t.replace(/^[-•*]\s+/, ''))); }
+      else { list = null; out.appendChild(el('p', t)); }
+    });
+    return out;
+  }
+  function show(xml) {
+    var items = Array.prototype.slice.call(xml.getElementsByTagName('item')).filter(function (i) { return !sparkle(i, 'channel'); });
+    if (!items.length) return false;
+    items.sort(function (a, b) { return Number(sparkle(b, 'version')) - Number(sparkle(a, 'version')); });
+    box.textContent = '';
+    items.forEach(function (item, n) {
+      var version = sparkle(item, 'shortVersionString'), date = new Date((item.getElementsByTagName('pubDate')[0] || {}).textContent);
+      var desc = item.getElementsByTagName('description')[0];
+      var row = el('article', '', 'release'), head = el('div');
+      head.appendChild(el('h3', version));
+      if (!isNaN(date)) { var t = el('time', date.toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric' })); t.dateTime = date.toISOString(); head.appendChild(t); }
+      if (n === 0) head.appendChild(el('span', 'Latest', 'tag'));
+      row.appendChild(head);
+      row.appendChild(body(desc ? desc.textContent : ''));
+      box.appendChild(row);
+    });
+    meta.textContent = 'Version ' + sparkle(items[0], 'shortVersionString') + ', for macOS 14 Sonoma or later.';
+    return true;
+  }
+  (function next(i) {
+    if (i >= sources.length) return;
+    fetch(sources[i], { cache: 'no-cache' })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
+      .then(function (text) {
+        var xml = new DOMParser().parseFromString(text, 'application/xml');
+        if (xml.getElementsByTagName('parsererror').length || !show(xml)) throw new Error('feed');
+      })
+      .catch(function () { next(i + 1); });
+  })(0);
+})();
+</script>
+</body>
+</html>

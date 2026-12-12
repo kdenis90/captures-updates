@@ -6,6 +6,19 @@
         <description>Updates to Captures.</description>
         <language>en</language>
         <item>
+            <title>Captures 1.0.1</title>
+            <pubDate>Sat, 12 Dec 2026 16:13:32 +0000</pubDate>
+            <sparkle:version>202612121113</sparkle:version>
+            <sparkle:shortVersionString>1.0.1</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+            <description sparkle:descriptionFormat="plain-text">- See yourself and hear your mic before you record: the camera bubble and the mic's level bars show as soon as the recording bar opens, and macOS asks for the camera and mic right then.
+- No license key: Captures opens for anyone who downloads it.
+- Every update reaches everyone at the same time.
+- Clearer quick-copy settings: "Save all quick captures for 24 hours" keeps them in Last 24 hours; "Keep quick copies in the library" keeps them for good.
+- A new disk image window, with the first-open steps on it.</description>
+            <enclosure url="https://github.com/kdenis90/captures-updates/releases/download/v1.0.1/Captures.dmg" length="9439092" type="application/octet-stream" sparkle:edSignature="LJpH8YWQLYt/uMffH3dO3J4fYUZswjmF+OyOSyWEwUv0ybaMR/Do5IITLvZzCM45GgAqhMOZVmoWuT0Wd208Dw=="/>
+        </item>
+        <item>
             <title>Captures 1.0.0</title>
             <pubDate>Sat, 12 Dec 2026 14:49:10 +0000</pubDate>
             <sparkle:version>202612120948</sparkle:version>
