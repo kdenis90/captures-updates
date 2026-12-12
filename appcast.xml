@@ -6,6 +6,28 @@
         <description>Updates to Captures.</description>
         <language>en</language>
         <item>
+            <title>Captures 1.0.3</title>
+            <pubDate>Sat, 12 Dec 2026 22:03:39 +0000</pubDate>
+            <sparkle:version>202612121703</sparkle:version>
+            <sparkle:shortVersionString>1.0.3</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+            <description sparkle:format="plain-text">This update gives Captures its own menu bar icon, clearer wording throughout, and a handful of fixes.
+
+New
+- Captures has its own icon in the menu bar.
+- After you install Captures, it offers to move the installer to the Trash, so there's nothing left to clean up.
+
+Improved
+- Settings, alerts and the editor's tips are reworded to be clearer and easier to read.
+- Help › Captures Help opens a guide written just for using the app.
+
+Fixed
+- Fixed an issue where a capture shortcut did nothing while an update message was showing. The message now closes and the capture starts.
+- Fixed an issue where typing a recording size could stop working when the pointer moved to another display.
+- Fixed an issue where Select nothing (⇧⌘A) in the editor left a selection box behind.</description>
+            <enclosure url="https://github.com/kdenis90/captures-updates/releases/download/v1.0.3/Captures.dmg" length="9486953" type="application/octet-stream" sparkle:edSignature="wh/Mem1vCu7hTC79LyHel8CBPKo5bljT7a66d6+aDgpZcFK3iBqdo2TwlEsOKFjsaiodNDJ+OJHZU52IobtfDg=="/>
+        </item>
+        <item>
             <title>Captures 1.0.2</title>
             <pubDate>Sat, 12 Dec 2026 19:30:43 +0000</pubDate>
             <sparkle:version>202612121429</sparkle:version>
