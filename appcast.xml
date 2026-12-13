@@ -6,6 +6,19 @@
         <description>Updates to Captures.</description>
         <language>en</language>
         <item>
+            <title>Captures 1.0.5</title>
+            <pubDate>Sun, 13 Dec 2026 02:21:53 +0000</pubDate>
+            <sparkle:version>202612122121</sparkle:version>
+            <sparkle:shortVersionString>1.0.5</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+            <description sparkle:format="plain-text">This update makes Captures a little smaller and hands more of its video work to your Mac.
+
+Improved
+- Exports, GIFs, voice cleanup and captions now read your recordings with your Mac's own video and audio decoding, just as fast as before.
+- Captures takes up less space on your Mac.</description>
+            <enclosure url="https://github.com/kdenis90/captures-updates/releases/download/v1.0.5/Captures.dmg" length="8447906" type="application/octet-stream" sparkle:edSignature="LkM6LEUGLB1k30txr7vvRnVdEnPzkSismnDT7b1iT7YU+avMhvBLQHg0BpgGviuX1mDS6o5eNnOD0eO++kC1DQ=="/>
+        </item>
+        <item>
             <title>Captures 1.0.4</title>
             <pubDate>Sun, 13 Dec 2026 00:06:56 +0000</pubDate>
             <sparkle:version>202612121906</sparkle:version>
