@@ -6,6 +6,19 @@
         <description>Updates to Captures.</description>
         <language>en</language>
         <item>
+            <title>Captures 1.0.4</title>
+            <pubDate>Sun, 13 Dec 2026 00:06:56 +0000</pubDate>
+            <sparkle:version>202612121906</sparkle:version>
+            <sparkle:shortVersionString>1.0.4</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+            <description sparkle:format="plain-text">This update makes exported sound cleaner and opens more kinds of movies.
+
+Improved
+- Exported videos use your Mac's own audio encoder, so loud mixes, like music under a voice or a volume above 100%, no longer distort.
+- Movies in HEVC or recorded sideways are converted by your Mac when you open them or add them to a recording, and the converted files are smaller.</description>
+            <enclosure url="https://github.com/kdenis90/captures-updates/releases/download/v1.0.4/Captures.dmg" length="9013657" type="application/octet-stream" sparkle:edSignature="9XKFHVh9ler7qc6WZh/hN3gJxKCkj13n3/hIJqwKW3cg9nmLAckRo/faORI52nVlZiIzNlD3eb3YSmzaQfjcCw=="/>
+        </item>
+        <item>
             <title>Captures 1.0.3</title>
             <pubDate>Sat, 12 Dec 2026 22:03:39 +0000</pubDate>
             <sparkle:version>202612121703</sparkle:version>
