@@ -6,6 +6,18 @@
         <description>Updates to Captures.</description>
         <language>en</language>
         <item>
+            <title>Captures 1.0.8</title>
+            <pubDate>Thu, 17 Dec 2026 17:39:40 +0000</pubDate>
+            <sparkle:version>202612171236</sparkle:version>
+            <sparkle:shortVersionString>1.0.8</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+            <description sparkle:format="plain-text">This update keeps permission requests out of your captures.
+
+Fixed
+- Fixed an issue where macOS's Accessibility request could appear behind the capture overlay, and end up in a screenshot or recording, when switching between Picture and Video on the capture bar. It now appears once your capture is done.</description>
+            <enclosure url="https://github.com/kdenis90/captures-updates/releases/download/v1.0.8/Captures.dmg" length="8440990" type="application/octet-stream" sparkle:edSignature="u4Xb9bGN3s8GHgBybzgo4R1umfOiV87Ta/rER8PBPr8IfWJUKT64wAO8iFqv7NMLvfXsLyHOovzwyCyJ2kD6Bg=="/>
+        </item>
+        <item>
             <title>Captures 1.0.7</title>
             <pubDate>Thu, 17 Dec 2026 17:13:01 +0000</pubDate>
             <sparkle:version>202612171211</sparkle:version>
