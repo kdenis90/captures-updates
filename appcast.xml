@@ -6,6 +6,18 @@
         <description>Updates to Captures.</description>
         <language>en</language>
         <item>
+            <title>Captures 1.0.9</title>
+            <pubDate>Thu, 17 Dec 2026 18:15:21 +0000</pubDate>
+            <sparkle:version>202612171313</sparkle:version>
+            <sparkle:shortVersionString>1.0.9</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+            <description sparkle:format="plain-text">This update makes it easier to open a capture from your library.
+
+New
+- An Edit button at the top of the library opens the capture you've selected in the editor. It turns blue when one capture is selected, and a "Double-click to edit" reminder sits beside it.</description>
+            <enclosure url="https://github.com/kdenis90/captures-updates/releases/download/v1.0.9/Captures.dmg" length="8442108" type="application/octet-stream" sparkle:edSignature="u6mK2McfJ+WXgHQNozVn4JCaAVATk0a2nXb87MmIdw+w8HPmq/dzyktxkX/LT8yxNpK6yjKVnp8fnGFShjoyCw=="/>
+        </item>
+        <item>
             <title>Captures 1.0.8</title>
             <pubDate>Thu, 17 Dec 2026 17:39:40 +0000</pubDate>
             <sparkle:version>202612171236</sparkle:version>
