@@ -6,6 +6,18 @@
         <description>Updates to Captures.</description>
         <language>en</language>
         <item>
+            <title>Captures 1.1.0</title>
+            <pubDate>Thu, 17 Dec 2026 18:40:03 +0000</pubDate>
+            <sparkle:version>202612171338</sparkle:version>
+            <sparkle:shortVersionString>1.1.0</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+            <description sparkle:format="plain-text">This update lets the screenshot preview stay on screen longer.
+
+New
+- Choose how long the preview stays on screen after a screenshot: 6 seconds, 10 or 20. Find it in Settings, under Pictures. Clicking anywhere else still closes it right away.</description>
+            <enclosure url="https://github.com/kdenis90/captures-updates/releases/download/v1.1.0/Captures.dmg" length="8443580" type="application/octet-stream" sparkle:edSignature="GXa/8wxv1agQ3goDe5AElvge3TAtSWmyB/tICBsg6IWmZTh1f2PjY2WO6HyVIsPDdD1DJktvTtMczdQ8ZKRqAQ=="/>
+        </item>
+        <item>
             <title>Captures 1.0.9</title>
             <pubDate>Thu, 17 Dec 2026 18:15:21 +0000</pubDate>
             <sparkle:version>202612171313</sparkle:version>
