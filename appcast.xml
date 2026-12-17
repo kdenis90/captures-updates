@@ -6,6 +6,19 @@
         <description>Updates to Captures.</description>
         <language>en</language>
         <item>
+            <title>Captures 1.0.7</title>
+            <pubDate>Thu, 17 Dec 2026 17:13:01 +0000</pubDate>
+            <sparkle:version>202612171211</sparkle:version>
+            <sparkle:shortVersionString>1.0.7</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+            <description sparkle:format="plain-text">Captures is now verified by Apple, so it opens like any app you download.
+
+Improved
+- Captures is now notarized by Apple. A new download opens with a single click on Open, with no trip to System Settings.
+- After this update, macOS asks you once to turn Screen Recording, Accessibility, Camera and Microphone back on for Captures. Open the menu bar icon and choose Check Permissions… to see what's off. Future updates keep them on.</description>
+            <enclosure url="https://github.com/kdenis90/captures-updates/releases/download/v1.0.7/Captures.dmg" length="8440844" type="application/octet-stream" sparkle:edSignature="mqkX1+Mhyk1vgjk6EsKSy2vI17BMkLbAkqDCsFkfOABs0rvUi5Q8bty9V3Lb6ZP0ek8pRnPnvLgphYaTWa9eCw=="/>
+        </item>
+        <item>
             <title>Captures 1.0.6</title>
             <pubDate>Wed, 16 Dec 2026 17:40:42 +0000</pubDate>
             <sparkle:version>202612161240</sparkle:version>

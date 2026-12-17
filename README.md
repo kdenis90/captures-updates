@@ -12,8 +12,7 @@ newest version; macOS 14 or later).
 **The first time:**
 
 1. Open Captures.dmg and drag Captures to Applications, then open it from Applications.
-2. macOS says it couldn't verify Captures: click **Done**.
-3. **System Settings › Privacy & Security › Open Anyway**, once.
-4. Allow Screen Recording when macOS asks, and the rest from the welcome as you need them.
+2. macOS asks once whether to open an app downloaded from the internet: click **Open**.
+3. Allow Screen Recording when macOS asks, and the rest from the welcome as you need them.
 
 After that, Captures updates itself: it checks once a day and installs a new version when you quit it.
