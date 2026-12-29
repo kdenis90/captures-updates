@@ -6,6 +6,26 @@
         <description>Updates to Captures.</description>
         <language>en</language>
         <item>
+            <title>Captures 1.2.0</title>
+            <pubDate>Tue, 29 Dec 2026 19:01:16 +0000</pubDate>
+            <sparkle:version>202612291359</sparkle:version>
+            <sparkle:shortVersionString>1.2.0</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+            <description sparkle:format="plain-text">This update makes Captures simpler to find your way around, with fewer buttons on screen and everything still a click away.
+
+Improved
+- An empty library now shows one clear starting point, with Take a Screenshot and Record Video buttons and the shortcuts for each.
+- The library shows a control only when it can do something. Search, view and sorting appear once you have captures, and Kept forever, Saved files and Last 24 hours appear in the sidebar once they hold something.
+- New picture and Open file now share one New menu in the library.
+- The picture editor's header is down to Copy, Share and Save. Save as and Drag into an app are in the Share menu.
+- Add a capture, Frame, Copy text and Smart scan now live together in the editor's Picture menu.
+- In the recording editor, Quick export and Share sit in the menu beside Export, and Audio, Voice-over and Captions are in Add media.
+- Frame and Crop in the recording editor stay folded until you open them, and open on their own while a frame or crop is on.
+- Settings puts the options most people never change under Advanced in Pictures and Recording. Searching for one of them opens it.
+- Tool tips in the editor are shorter and easier to read.</description>
+            <enclosure url="https://github.com/kdenis90/captures-updates/releases/download/v1.2.0/Captures.dmg" length="8453614" type="application/octet-stream" sparkle:edSignature="n3H9aPwS1mJ80RPw898Jga/oSMJY4oQa5jxDIv6xaSKOju/EJ0qN8imUgYQg1aEt/8hdj5ykksdZSVzxl4dXDQ=="/>
+        </item>
+        <item>
             <title>Captures 1.1.0</title>
             <pubDate>Thu, 17 Dec 2026 18:40:03 +0000</pubDate>
             <sparkle:version>202612171338</sparkle:version>
