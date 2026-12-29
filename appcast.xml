@@ -6,6 +6,18 @@
         <description>Updates to Captures.</description>
         <language>en</language>
         <item>
+            <title>Captures 1.2.1</title>
+            <pubDate>Tue, 29 Dec 2026 19:24:47 +0000</pubDate>
+            <sparkle:version>202612291423</sparkle:version>
+            <sparkle:shortVersionString>1.2.1</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+            <description sparkle:format="plain-text">This update makes every setting visible again, with nothing to open first.
+
+Improved
+- The Advanced options in Settings, under Pictures and Recording, are now always shown at the end of each page. There's no extra click to see them.</description>
+            <enclosure url="https://github.com/kdenis90/captures-updates/releases/download/v1.2.1/Captures.dmg" length="8451288" type="application/octet-stream" sparkle:edSignature="qzjgRJ06fb3gkTl0QglgnOpYlLYs7wF5o1kst7anb58fdfwXveKm7Ivv9RG9nxO1p91OCI/YbcHQe3dzDHymBA=="/>
+        </item>
+        <item>
             <title>Captures 1.2.0</title>
             <pubDate>Tue, 29 Dec 2026 19:01:16 +0000</pubDate>
             <sparkle:version>202612291359</sparkle:version>

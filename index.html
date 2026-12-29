@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Captures for Mac</title>
-<meta name="description" content="Screenshots, scrolling captures, screen recordings and PDFs on your Mac. Mark them up, edit your videos, and find anything later by the words inside.">
+<meta name="description" content="A free Mac app for screenshots, screen recordings and PDFs. Mark something up in seconds, send it, and find it again later by any word that was on screen.">
 <meta property="og:title" content="Captures for Mac">
-<meta property="og:description" content="Capture it. Mark it up. Find it later. Screenshots, screen recordings and PDFs, all in one Mac app.">
+<meta property="og:description" content="Capture it. Mark it up. Find it later. A free Mac app for screenshots, screen recordings and PDFs.">
 <meta property="og:image" content="https://kdenis90.github.io/captures-updates/icon.png">
 <meta property="og:type" content="website">
 <meta name="color-scheme" content="light dark">
@@ -100,7 +100,6 @@ kbd { display: inline-grid; place-items: center; min-width: 38px; height: 38px; 
 .feature > div > p { margin: 0 0 22px; color: var(--muted); font-size: 18px; }
 .list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
 .list li { padding: 11px 0; border-bottom: 1px solid var(--line); font-size: 15.5px; line-height: 1.45; }
-.list b { font-weight: 600; }
 .art { background: var(--well); border-radius: 20px; padding: 26px; }
 
 /* and the rest: a quiet grid of small things, an icon and a line each */
@@ -112,7 +111,13 @@ kbd { display: inline-grid; place-items: center; min-width: 38px; height: 38px; 
 .grid p { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.5; }
 
 /* the first open: a real sequence, so numbered */
-.install, .notes { padding: 136px 0 0; scroll-margin-top: 40px; }
+.install, .notes, .why, .faq { padding: 136px 0 0; scroll-margin-top: 40px; }
+.why h2, .faq h2 { margin: 0 0 20px; font: 700 clamp(30px, 3.8vw, 42px)/1.1 var(--text); letter-spacing: -.025em; }
+.why p { margin: 0; font-size: 21px; line-height: 1.55; max-width: 34em; }
+.why .sig { margin-top: 16px; font-size: 17px; font-weight: 600; color: var(--muted); }
+.faq dl { margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 48px; max-width: 60em; }
+.faq dt { font: 600 17px/1.3 var(--text); margin-bottom: 6px; }
+.faq dd { margin: 0; color: var(--muted); font-size: 15.5px; line-height: 1.5; }
 .install h2, .notes h2 { margin: 0 0 8px; font: 700 clamp(30px, 3.8vw, 42px)/1.1 var(--text); letter-spacing: -.025em; }
 .install > p, .notes > p { margin: 0 0 36px; color: var(--muted); font-size: 18px; }
 .install ol { list-style: none; margin: 0; padding: 0; counter-reset: s; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px; }
@@ -161,7 +166,7 @@ footer p { margin: 0; }
   .shot { margin-left: -12px; padding: 10px 12px 14px; }
   .lede { margin-top: 52px; font-size: 19px; }
   .window { margin-top: 56px; border-radius: 10px; }
-  .keys, .grid, .install ol { grid-template-columns: 1fr; }
+  .keys, .grid, .install ol, .faq dl { grid-template-columns: 1fr; }
   .release { grid-template-columns: 1fr; }
   .art { padding: 14px; border-radius: 14px; }
   .last { padding: 48px 20px; }
@@ -174,7 +179,7 @@ footer p { margin: 0; }
     <a class="brand" href="#"><img src="icon.svg" alt="">Captures</a>
     <nav class="sections" aria-label="Sections">
       <a href="#capture">Capture</a><a href="#editor">Editor</a><a href="#video">Video</a><a href="#pdf">PDF</a>
-      <a href="#library">Library</a><a href="#notes">What’s new</a>
+      <a href="#library">Library</a><a href="#faq">Questions</a><a href="#notes">What’s new</a>
     </nav>
     <a class="get small" href="https://github.com/kdenis90/captures-updates/releases/latest/download/Captures.dmg">Download</a>
   </div>
@@ -188,13 +193,13 @@ footer p { margin: 0; }
         <div class="marquee" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
           <span class="size" id="size">1203 × 677</span></div>
       </div>
-      <p class="lede"><strong>Captures</strong> is one Mac app for screenshots, scrolling captures, screen recordings and
-        PDFs, with an editor for each and a library that finds anything by the words inside it.</p>
+      <p class="lede"><strong>Captures</strong> does screenshots, screen recordings and PDFs in one small Mac app. Mark
+        something up in a few seconds, send it, and find it again next month by typing a word that was on the screen.</p>
       <div class="cta">
         <a class="get" href="https://github.com/kdenis90/captures-updates/releases/latest/download/Captures.dmg">
           <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5v9m0 0L4.5 7M8 10.5 11.5 7M2.5 13.5h11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
           Download for Mac</a>
-        <span class="meta" id="meta">Free. For macOS 14 Sonoma or later.</span>
+        <span class="meta" id="meta">Free, with no account. For macOS 14 Sonoma or later.</span>
       </div>
 
       <figure class="window" aria-label="The Captures editor with a screenshot marked up with a box, an arrow, numbered steps and a blur">
@@ -273,40 +278,39 @@ footer p { margin: 0; }
     </section>
 
     <section class="keys" aria-labelledby="keys-h">
-      <h2 id="keys-h">Four shortcuts do almost everything.</h2>
+      <h2 id="keys-h">Four shortcuts cover almost everything.</h2>
       <div>
         <div class="combo" aria-label="Control Shift C"><kbd>⌃</kbd><kbd>⇧</kbd><kbd>C</kbd></div>
-        <h3>Copy a quick screenshot</h3>
-        <p>Hover a window or drag an area, and it’s on your clipboard. Nothing else to click.</p>
+        <h3>Copy a screenshot</h3>
+        <p>Point at a window or drag a box. It’s on your clipboard, ready to paste, and nothing else opens.</p>
       </div>
       <div>
         <div class="combo" aria-label="Control Shift S"><kbd>⌃</kbd><kbd>⇧</kbd><kbd>S</kbd></div>
-        <h3>Take a screenshot</h3>
-        <p>A window, any area, the whole screen or a long scrolling page, opened in the editor.</p>
+        <h3>Take one to edit</h3>
+        <p>A window, an area, the whole screen, or a page longer than your screen. It opens in the editor.</p>
       </div>
       <div>
         <div class="combo" aria-label="Control Shift V"><kbd>⌃</kbd><kbd>⇧</kbd><kbd>V</kbd></div>
         <h3>Record your screen</h3>
-        <p>With your Mac’s sound, your microphone, and your camera if you want to be in it.</p>
+        <p>With your voice, your Mac’s sound, and your face in a corner if you want to be in it.</p>
       </div>
       <div>
         <div class="combo" aria-label="Control Shift R"><kbd>⌃</kbd><kbd>⇧</kbd><kbd>R</kbd></div>
-        <h3>Take the same area again</h3>
-        <p>The exact spot you captured last time, in one press. Handy for before and after.</p>
+        <h3>Grab the same spot again</h3>
+        <p>Took a picture before a change? Press this after it, and you have a before and after that line up.</p>
       </div>
     </section>
 
     <section class="feature" id="capture" aria-labelledby="capture-h">
       <div>
         <p class="kind">Capture</p>
-        <h2 id="capture-h">Pick exactly what you want, even what’s off screen.</h2>
-        <p>Hover to take a window, its sidebar or an open menu, or drag any area. Scrolling captures a whole page in one
-          tall picture.</p>
+        <h2 id="capture-h">Get exactly the part you want.</h2>
+        <p>Move the pointer over a window, a sidebar or an open menu and click. Or drag a box around anything. If the
+          page is longer than your screen, Captures scrolls it for you and stitches it into one tall picture.</p>
         <ul class="list">
-          <li><b>Scrolling capture.</b> Auto scrolls from the top of the page to the bottom and stitches it for you.</li>
-          <li><b>Freeze and Delay.</b> Hold the screen still while you pick, or count down to open a menu first.</li>
-          <li><b>Exact sizes.</b> The size in pixels shows as you drag, and edges snap to the screen’s.</li>
-          <li><b>Window shadow.</b> Keep the Mac’s shadow around a window, or leave it out.</li>
+          <li>Freeze the screen while you pick, so a tooltip or a hover menu doesn’t disappear when you move.</li>
+          <li>Set a short delay when you need to open a menu before the picture is taken.</li>
+          <li>See the size in pixels as you drag. Edges snap to the screen’s, so a full-width shot is easy.</li>
         </ul>
       </div>
       <div class="art" aria-hidden="true">
@@ -340,14 +344,14 @@ footer p { margin: 0; }
     <section class="feature flip" id="editor" aria-labelledby="editor-h">
       <div>
         <p class="kind">Editor</p>
-        <h2 id="editor-h">Mark it up, clean it up, send it.</h2>
-        <p>Every tool says what it does, every mark stays movable, and every save is a new version beside the original.</p>
+        <h2 id="editor-h">Point at the thing, hide the rest, send it.</h2>
+        <p>Arrows, boxes, text, numbered steps and a spotlight, in red to start because red is what people notice. Every
+          mark stays movable, and saving never touches the original.</p>
         <ul class="list">
-          <li><b>Markup.</b> Arrows, boxes, text, callouts, numbered steps, highlight, spotlight and magnify.</li>
-          <li><b>Hide what’s private.</b> Blur or redact by hand, or let it find emails, phone numbers and card numbers.</li>
-          <li><b>Fix the picture.</b> Remove a background, erase a color, or fill a gap from what’s around it.</li>
-          <li><b>Make it look good.</b> A background, rounded corners, a shadow and a window bar in one click.</li>
-          <li><b>Copy text.</b> Select the words in any picture and copy them, like text on a page.</li>
+          <li>Hide an email address or a card number with a blur or a black box. Captures can find them for you, too.</li>
+          <li>Remove a background, erase one color, or fill a hole with whatever is around it.</li>
+          <li>Put the screenshot on a background with rounded corners and a shadow in one click, ready for a slide or a post.</li>
+          <li>Select the words in any screenshot and copy them as text.</li>
         </ul>
       </div>
       <div class="art" aria-hidden="true">
@@ -375,13 +379,14 @@ footer p { margin: 0; }
     <section class="feature" id="video" aria-labelledby="video-h">
       <div>
         <p class="kind">Video</p>
-        <h2 id="video-h">Record with you in it, then edit it right there.</h2>
-        <p>Your camera in a bubble or side by side, your mic and your Mac’s sound, and your clicks and keys shown as you go.</p>
+        <h2 id="video-h">Record it, trim it, send it. Same app.</h2>
+        <p>Show your screen with your camera in a bubble or side by side. Your clicks and keys can show up on screen, so
+          people can follow along.</p>
         <ul class="list">
-          <li><b>Cut, split and rearrange.</b> Change a piece’s speed, and the camera’s layout scene by scene.</li>
-          <li><b>Sound.</b> Add music, talk over it, clean up your voice and even out the loudness.</li>
-          <li><b>Captions.</b> Made on your Mac from what you say, burned in or saved as a file (macOS 26).</li>
-          <li><b>Export.</b> An MP4 or a GIF at the size you pick, with Quick export for next time.</li>
+          <li>Cut out the mistakes, speed up the slow part, and move pieces around.</li>
+          <li>Add music, record a voice-over afterward, and clean up a noisy mic.</li>
+          <li>Make captions from what you said, right on your Mac (on macOS 26).</li>
+          <li>Save an MP4 or a GIF at the size you need. Quick export repeats your last settings.</li>
         </ul>
       </div>
       <div class="art" aria-hidden="true">
@@ -412,13 +417,14 @@ footer p { margin: 0; }
     <section class="feature flip" id="pdf" aria-labelledby="pdf-h">
       <div>
         <p class="kind">PDF</p>
-        <h2 id="pdf-h">Sign it, fill it in, put the pages in order.</h2>
-        <p>Open any PDF and mark it up with the same tools. Its text stays text, so it’s still sharp and searchable.</p>
+        <h2 id="pdf-h">Sign it and send it back without printing anything.</h2>
+        <p>Open a PDF and use the same tools you use on screenshots. Its text stays real text, so it stays sharp and you
+          can still search it.</p>
         <ul class="list">
-          <li><b>Sign and fill.</b> Draw or type a signature, add the date, and fill in forms.</li>
-          <li><b>Pages.</b> Reorder, rotate, delete, insert and merge, or split it and save just a few pages.</li>
-          <li><b>Find and redact.</b> Black out every place a word or number appears.</li>
-          <li><b>When you save.</b> Add a password, page numbers or a watermark, make scans searchable, or make the file smaller.</li>
+          <li>Draw or type your signature, add the date, and fill in the form.</li>
+          <li>Reorder, rotate, delete or merge pages, or save just the three you need.</li>
+          <li>Black out every place a name or a number appears, all at once.</li>
+          <li>Add a password, page numbers or a watermark when you save.</li>
         </ul>
       </div>
       <div class="art" aria-hidden="true">
@@ -448,13 +454,13 @@ footer p { margin: 0; }
     <section class="feature" id="library" aria-labelledby="library-h">
       <div>
         <p class="kind">Library</p>
-        <h2 id="library-h">Find any capture by the words in it.</h2>
-        <p>Search reads the text inside your screenshots, on your Mac, so “invoice” finds the picture with an invoice in it.</p>
+        <h2 id="library-h">Type a word you remember. There’s the screenshot.</h2>
+        <p>Captures reads the text in your screenshots, on your Mac, so searching “invoice” turns up the picture of the
+          invoice even if you never named it.</p>
         <ul class="list">
-          <li><b>Search everything.</b> By name, date, tag, app, file type or the words in the picture.</li>
-          <li><b>Names and tags.</b> Rename any capture, tag it, and sort by name, date, size or kind.</li>
-          <li><b>Folders and favorites.</b> Group captures in folders, and mark the ones to keep forever.</li>
-          <li><b>Nothing lost.</b> Every save is a new version beside the original, and deleted captures can be put back.</li>
+          <li>You can search by name, date, tag, the app it came from, or file type too.</li>
+          <li>Sort captures into folders, tag them, and rename the ones that matter.</li>
+          <li>Every edit is kept as a new version next to the original, and anything you delete can be put back.</li>
         </ul>
       </div>
       <div class="art" aria-hidden="true">
@@ -486,42 +492,63 @@ footer p { margin: 0; }
     </section>
 
     <section class="rest" aria-labelledby="rest-h">
-      <h2 id="rest-h">And the little things.</h2>
+      <h2 id="rest-h">Small things that add up.</h2>
       <div class="grid">
         <div><svg viewBox="0 0 28 28" aria-hidden="true"><rect x="5" y="3" width="13" height="16" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><rect x="10" y="9" width="13" height="16" rx="2.5" fill="var(--paper)" stroke="currentColor" stroke-width="2"/></svg>
-          <h3>Copied and kept</h3><p>Every screenshot is on your clipboard, and quick copies wait a day in case you need one back.</p></div>
+          <h3>On your clipboard</h3><p>Every screenshot is ready to paste, and quick copies stick around for a day in case you need one back.</p></div>
         <div><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M6 14h10m0 0-4-4m4 4-4 4M20 5v18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          <h3>Drag it anywhere</h3><p>Drag a capture into Mail, Messages or any app, or share it from the Mac’s share menu.</p></div>
+          <h3>Drag it out</h3><p>Drag a capture straight into Mail, Messages or any other app.</p></div>
         <div><svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M14 8v6l4 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-          <h3>Fast every time</h3><p>A screenshot is on screen the moment you press, and idle it uses no CPU.</p></div>
+          <h3>Quick, then quiet</h3><p>It’s ready the moment you press the keys. The rest of the time it uses no CPU.</p></div>
         <div><svg viewBox="0 0 28 28" aria-hidden="true"><rect x="6" y="12" width="16" height="12" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 12V9a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2"/></svg>
-          <h3>Nothing leaves your Mac</h3><p>No account, no uploads. Text is read and captions are made right on your Mac.</p></div>
+          <h3>Stays on your Mac</h3><p>No account and no uploads. Text and captions are read on your Mac, not on a server.</p></div>
         <div><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M5 5l6 6m0 0V6.5m0 4.5H6.5M23 23l-6-6m0 0v4.5m0-4.5h4.5M23 5l-6 6m0 0V6.5m0 4.5h4.5M5 23l6-6m0 0v4.5m0-4.5H6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          <h3>Make files smaller</h3><p>Shrink pictures without losing a pixel, before you send them.</p></div>
+          <h3>Smaller files</h3><p>Shrink a picture before you send it without losing a single pixel.</p></div>
         <div><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M14 4a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 0v20" fill="none" stroke="currentColor" stroke-width="2"/><path d="M14 4a10 10 0 0 1 0 20Z" fill="currentColor"/></svg>
-          <h3>Light or dark</h3><p>Follows your Mac, or pick one in Settings.</p></div>
+          <h3>Light or dark</h3><p>It follows your Mac, or you can pick one.</p></div>
         <div><svg viewBox="0 0 28 28" aria-hidden="true"><rect x="3" y="7" width="22" height="15" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7 12h2m3 0h2m3 0h2M7 17h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-          <h3>Your shortcuts</h3><p>Change any capture shortcut in Settings, and see them all in one place.</p></div>
+          <h3>Your shortcuts</h3><p>Don’t like ⌃⇧S? Change any shortcut in Settings.</p></div>
         <div><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M5 14a9 9 0 0 1 15.4-6.4L23 10M23 4v6h-6M23 14a9 9 0 0 1-15.4 6.4L5 18m0 6v-6h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          <h3>Keeps itself up to date</h3><p>It checks once a day and installs a new version when you quit.</p></div>
+          <h3>Updates itself</h3><p>It checks once a day and installs the new version when you quit.</p></div>
       </div>
     </section>
 
+    <section class="why" aria-labelledby="why-h">
+      <h2 id="why-h">Why I made it</h2>
+      <p>I switched screenshot apps because the one I had was slow, and I never found one I liked. I wanted something
+        that’s there the instant I press a key, doesn’t ask me to sign up for anything, and keeps my screenshots on my
+        own Mac. So I made it, and I share it with friends. If something bugs you, tell me and I’ll fix it.</p>
+      <p class="sig">Denis</p>
+    </section>
+
+    <section class="faq" id="faq" aria-labelledby="faq-h">
+      <h2 id="faq-h">Questions</h2>
+      <dl>
+        <div><dt>Is it really free?</dt><dd>Yes. There’s no trial, no account and no license key. Download it and use it.</dd></div>
+        <div><dt>Does anything leave my Mac?</dt><dd>No. Your captures stay in a folder on your Mac (Documents › Captures to
+          start). The only thing Captures does online is check for its own updates.</dd></div>
+        <div><dt>Will it slow my Mac down?</dt><dd>No. It waits in the menu bar and uses no CPU until you press a shortcut.</dd></div>
+        <div><dt>Which Macs does it run on?</dt><dd>Any Mac with macOS 14 Sonoma or later, Apple silicon or Intel. Captions
+          need macOS 26.</dd></div>
+        <div><dt>What if I find a bug?</dt><dd>Tell Denis. The fix reaches your copy by itself, usually within a day.</dd></div>
+      </dl>
+    </section>
+
     <section class="install" id="install" aria-labelledby="install-h">
-      <h2 id="install-h">Installing it</h2>
-      <p>About a minute, once. After that it updates itself.</p>
+      <h2 id="install-h">Setting it up</h2>
+      <p>It takes about a minute, and you only do it once.</p>
       <ol>
         <li><strong>Drag it into Applications</strong><span>Download Captures.dmg, open it, and drag Captures onto Applications.</span></li>
-        <li><strong>Open it from Applications</strong><span>macOS checks it and asks once whether to open an app from the internet.
-          Click Open.</span></li>
-        <li><strong>Allow Screen Recording</strong><span>When macOS asks, so Captures can see your screen. The welcome window walks
-          you through the rest.</span></li>
+        <li><strong>Open it from Applications</strong><span>macOS asks once whether to open an app you downloaded. Click
+          Open.</span></li>
+        <li><strong>Allow Screen Recording</strong><span>macOS asks for this so Captures can see your screen. The welcome
+          window walks you through the rest.</span></li>
       </ol>
     </section>
 
     <section class="notes" id="notes" aria-labelledby="notes-h">
       <h2 id="notes-h">What’s new</h2>
-      <p>Every update, newest first. Captures installs these by itself.</p>
+      <p>Recent updates, newest first. Your copy installs them by itself.</p>
       <div id="releases">
         <p><a href="https://github.com/kdenis90/captures-updates/releases">See every release on GitHub</a></p>
       </div>
@@ -529,7 +556,7 @@ footer p { margin: 0; }
 
     <section class="last" aria-labelledby="last-h">
       <img src="icon.svg" alt="">
-      <h2 id="last-h">Get Captures for your Mac.</h2>
+      <h2 id="last-h">Try it on your Mac.</h2>
       <p>Free, and it keeps itself up to date.</p>
       <a class="get" href="https://github.com/kdenis90/captures-updates/releases/latest/download/Captures.dmg">
         <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5v9m0 0L4.5 7M8 10.5 11.5 7M2.5 13.5h11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -538,7 +565,7 @@ footer p { margin: 0; }
   </main>
 
   <footer>
-    <p>Captures is made by Denis for friends. Found a bug or want something added? Tell Denis.</p>
+    <p>Made by Denis, for friends. Found a bug or want something added? Tell Denis.</p>
     <p>macOS 14 Sonoma or later, on Apple silicon or Intel.</p>
   </footer>
 </div>
@@ -604,7 +631,7 @@ footer p { margin: 0; }
       more.addEventListener('click', function () { notes.classList.add('all'); more.remove(); });
       box.appendChild(more);
     }
-    meta.textContent = 'Free. Version ' + sparkle(items[0], 'shortVersionString') + ', for macOS 14 Sonoma or later.';
+    meta.textContent = 'Free, with no account. Version ' + sparkle(items[0], 'shortVersionString') + ', for macOS 14 Sonoma or later.';
     return true;
   }
   (function next(i) {
